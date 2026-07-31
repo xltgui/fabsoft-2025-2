@@ -20,6 +20,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatSelectModule } from '@angular/material/select';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { LayoutModule } from '@angular/cdk/layout';
 
 // Crie um array para facilitar a organização
 const materialImports = [
@@ -37,6 +38,7 @@ const materialImports = [
   MatButtonToggleModule,
   MatSelectModule,
   MatDialogModule,
+  LayoutModule,
   MatTooltipModule
   // Adicione todos os outros módulos do Material aqui
 ];

@@ -3,9 +3,24 @@
 .lobby-container {
     height: 100vh;
     background-color: var(--color-background-app);
-    // Opcional: Se quiser o fundo de grama em todo o lobby, descomente e ajuste o background-size:
-    // background-image: url(./img/grass-pagfut.jpg);
-    // background-size: cover; 
+}
+
+.mobile-toolbar {
+    background-color: var(--color-primary-dark);
+    color: var(--color-text-light);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    button {
+        color: var(--color-text-light);
+    }
+
+    .mobile-toolbar-title {
+        margin-left: 10px;
+        font-weight: 700;
+        font-size: 1.2rem;
+    }
 }
 
 /* --------------------------------------
@@ -90,19 +105,26 @@
    2. Estilo do Conteúdo Principal
    -------------------------------------- */
 .main-content {
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.content-wrapper {
     padding: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start; // Alinha ao topo
-    
+    justify-content: flex-start;
+
     .lobby-title {
         font-size: 3rem;
         font-weight: 900;
         color: var(--color-primary-dark);
         margin-bottom: 5px;
     }
-    
+
     .lobby-subtitle {
         font-size: 1.2rem;
         color: #666;
@@ -116,8 +138,11 @@
 .action-buttons {
     display: flex;
     gap: 40px;
+    flex-wrap: wrap;
+    width: 100%;
     margin-top: 20px;
     margin-bottom: 60px;
+    justify-content: center;
 }
 
 .action-btn {
@@ -199,6 +224,21 @@
     padding: 10px 0;
     border-bottom: 1px solid #ddd;
     margin-bottom: 15px;
+
+    height: auto !important;
+    
+    /* Força o mat-list-item a permitir múltiplas linhas */
+    ::ng-deep .mdc-list-item__content,
+    ::ng-deep .mat-mdc-list-item-unscoped-content {
+        height: auto !important;
+        white-space: normal !important;
+    }
+    
+    ::ng-deep .mdc-list-item {
+        height: auto !important;
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
     
     // Sobrescrever o alinhamento padrão para que as linhas funcionem como colunas
     .mat-list-item-content {
@@ -218,7 +258,7 @@
     margin-right: 20px;
 }
 
-match-text-content {
+.match-text-content {
     display: flex;
     flex-direction: column; /* FORÇA O LAYOUT VERTICAL */
     flex-grow: 1; /* Permite que este bloco use o espaço */
@@ -277,6 +317,84 @@ match-text-content {
         background-color: #f0f0f0; /* Feedback visual ao passar o mouse */
     }
 }
+
+/* ============================================================
+   MEDIA QUERIES - RESPONSIVIDADE MOBILE
+   ============================================================ */
+
+/* Tablets e celulares (até 768px) */
+@media (max-width: 768px) {
+    .content-wrapper {
+        padding: 20px 15px;
+
+        .lobby-title {
+            font-size: 2rem;
+        }
+
+        .lobby-subtitle {
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 40px;
+        align-items: center;
+    }
+
+    .action-btn {
+        width: 100%;
+        max-width: 320px;
+        height: 120px;
+        font-size: 1.2rem;
+    }
+
+    .match-list-container {
+        padding: 10px;
+    }
+    
+    .match-list-item {
+        height: auto !important;
+        min-height: 80px; /* altura mínima pra caber as 2-3 linhas */
+    
+        ::ng-deep .mdc-list-item__content,
+        ::ng-deep .mat-mdc-list-item-unscoped-content {
+            height: auto !important;
+            white-space: normal !important;
+        }
+
+        .match-text-content {
+            .match-title-line {
+                font-size: 0.95em;
+                display: flex;
+                flex-direction: column;
+                
+                .match-location-divider {
+                    display: none;
+                }
+                
+                .match-location {
+                    padding-left: 0;
+                    margin-top: 4px;
+                }
+            }
+            
+            .match-details-line {
+                font-size: 0.8em;
+                white-space: normal;
+                max-width: 100%;
+            }
+        }
+    }
+    
+    .user-sidebar {
+        width: 220px;
+    }
+}
+
+
 
 
 
