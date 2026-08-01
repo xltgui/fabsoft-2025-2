@@ -3,20 +3,24 @@ spring:
     name: PagFut
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/pagfut
-    username: postgres
-    password: 1234
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/pagfut}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+<<<<<<< Updated upstream
+    password: ${SPRING_DATASOURCE_PASSWORD}
+=======
+    password: ${POSTGRES_PASSWORD}
+>>>>>>> Stashed changes
     driver-class-name: org.postgresql.Driver
 
   jpa:
     hibernate:
       ddl-auto: update
+
   mail:
     host: smtp.gmail.com
     port: 587
-    username: noreplypagfut@gmail.com
-    password: njrbgcoancqcpjkz
-
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
     properties:
       mail:
         smtp:
@@ -26,16 +30,13 @@ spring:
           ssl:
             trust: smtp.gmail.com
 
-
-
 api:
   security:
     token:
-      secret: mysecret
+      secret: ${JWT_SECRET}
 
 app:
   frontend:
-    base-url: http://localhost:4200/
+    base-url: ${APP_FRONTEND_URL:http://localhost:4200/}
   backend:
-    base-url: http://localhost:8080/
-
+    base-url: ${APP_BACKEND_URL:http://localhost:8080/}
